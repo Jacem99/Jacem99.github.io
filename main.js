@@ -12568,10 +12568,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", className: "file-list-pillow" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-stack", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-summary", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "file-list-text", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-title file-list-held", children: r.t }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-sub file-list-fades", children: r.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { dir: "ltr", style: { unicodeBidi: "isolate", display: "inline-block" }, children: r.s }) : r.s })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-sub file-list-fades", children: r.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { dir: "ltr", style: { unicodeBidi: "isolate", display: "inline-block", color: "#3f7a6b", textDecoration: "underline", textUnderlineOffset: 3 }, children: r.s }) : r.s })
       ] }) }) })
     ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("ul", { className: "file-list", children: INFO[kind].map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("li", { className: "file-list-row", children: r.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { href: r.h, target: "_blank", rel: "noopener noreferrer", style: { display: "block", color: "inherit", textDecoration: "none" }, children: card(r) }) : card(r) }, i)) });
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("ul", { className: "file-list", children: INFO[kind].map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("li", { className: "file-list-row", children: r.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { href: r.h, target: "_blank", rel: "noopener noreferrer", "aria-label": `\u0627\u0641\u062A\u062D ${r.t}`, style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, color: "inherit", textDecoration: "none" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { style: { flex: 1, minWidth: 0 }, children: card(r) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mk-book", "aria-hidden": "true", children: "\u0627\u0641\u062A\u062D \u2197" })
+    ] }) : card(r) }, i)) });
   }
   var MAX = 6;
   var ordinal = ["\u0627\u0644\u0623\u0648\u0644", "\u0627\u0644\u062B\u0627\u0646\u064A", "\u0627\u0644\u062B\u0627\u0644\u062B", "\u0627\u0644\u0631\u0627\u0628\u0639", "\u0627\u0644\u062E\u0627\u0645\u0633", "\u0627\u0644\u0633\u0627\u062F\u0633"];
