@@ -1709,7 +1709,7 @@
       function ad2(a, b) {
         a.blockedOn === b && (a.blockedOn = null, Jc2 || (Jc2 = true, ca2.unstable_scheduleCallback(ca2.unstable_NormalPriority, $c)));
       }
-      function bd2(a) {
+      function bd(a) {
         function b(b2) {
           return ad2(b2, a);
         }
@@ -1875,18 +1875,18 @@
             return 16;
         }
       }
-      var kd2 = null;
+      var kd = null;
       var ld2 = null;
       var md2 = null;
       function nd() {
         if (md2) return md2;
-        var a, b = ld2, c = b.length, d, e2 = "value" in kd2 ? kd2.value : kd2.textContent, f2 = e2.length;
+        var a, b = ld2, c = b.length, d, e2 = "value" in kd ? kd.value : kd.textContent, f2 = e2.length;
         for (a = 0; a < c && b[a] === e2[a]; a++) ;
         var g = c - a;
         for (d = 1; d <= g && b[c - d] === e2[f2 - d]; d++) ;
         return md2 = e2.slice(a, 1 < d ? 1 - d : void 0);
       }
-      function od2(a) {
+      function od(a) {
         var b = a.keyCode;
         "charCode" in a ? (a = a.charCode, 0 === a && 13 === b && (a = 13)) : a = b;
         10 === a && (a = 13);
@@ -1927,32 +1927,32 @@
       }, defaultPrevented: 0, isTrusted: 0 };
       var td2 = rd(sd2);
       var ud2 = A2({}, sd2, { view: 0, detail: 0 });
-      var vd2 = rd(ud2);
+      var vd = rd(ud2);
       var wd2;
       var xd2;
-      var yd2;
-      var Ad2 = A2({}, ud2, { screenX: 0, screenY: 0, clientX: 0, clientY: 0, pageX: 0, pageY: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, getModifierState: zd, button: 0, buttons: 0, relatedTarget: function(a) {
+      var yd;
+      var Ad = A2({}, ud2, { screenX: 0, screenY: 0, clientX: 0, clientY: 0, pageX: 0, pageY: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, getModifierState: zd, button: 0, buttons: 0, relatedTarget: function(a) {
         return void 0 === a.relatedTarget ? a.fromElement === a.srcElement ? a.toElement : a.fromElement : a.relatedTarget;
       }, movementX: function(a) {
         if ("movementX" in a) return a.movementX;
-        a !== yd2 && (yd2 && "mousemove" === a.type ? (wd2 = a.screenX - yd2.screenX, xd2 = a.screenY - yd2.screenY) : xd2 = wd2 = 0, yd2 = a);
+        a !== yd && (yd && "mousemove" === a.type ? (wd2 = a.screenX - yd.screenX, xd2 = a.screenY - yd.screenY) : xd2 = wd2 = 0, yd = a);
         return wd2;
       }, movementY: function(a) {
         return "movementY" in a ? a.movementY : xd2;
       } });
-      var Bd2 = rd(Ad2);
-      var Cd = A2({}, Ad2, { dataTransfer: 0 });
-      var Dd2 = rd(Cd);
-      var Ed2 = A2({}, ud2, { relatedTarget: 0 });
-      var Fd2 = rd(Ed2);
+      var Bd2 = rd(Ad);
+      var Cd = A2({}, Ad, { dataTransfer: 0 });
+      var Dd = rd(Cd);
+      var Ed = A2({}, ud2, { relatedTarget: 0 });
+      var Fd = rd(Ed);
       var Gd = A2({}, sd2, { animationName: 0, elapsedTime: 0, pseudoElement: 0 });
-      var Hd2 = rd(Gd);
-      var Id2 = A2({}, sd2, { clipboardData: function(a) {
+      var Hd = rd(Gd);
+      var Id = A2({}, sd2, { clipboardData: function(a) {
         return "clipboardData" in a ? a.clipboardData : window.clipboardData;
       } });
-      var Jd = rd(Id2);
+      var Jd = rd(Id);
       var Kd = A2({}, sd2, { data: 0 });
-      var Ld2 = rd(Kd);
+      var Ld = rd(Kd);
       var Md2 = {
         Esc: "Escape",
         Spacebar: " ",
@@ -2005,10 +2005,10 @@
         145: "ScrollLock",
         224: "Meta"
       };
-      var Od2 = { Alt: "altKey", Control: "ctrlKey", Meta: "metaKey", Shift: "shiftKey" };
+      var Od = { Alt: "altKey", Control: "ctrlKey", Meta: "metaKey", Shift: "shiftKey" };
       function Pd2(a) {
         var b = this.nativeEvent;
-        return b.getModifierState ? b.getModifierState(a) : (a = Od2[a]) ? !!b[a] : false;
+        return b.getModifierState ? b.getModifierState(a) : (a = Od[a]) ? !!b[a] : false;
       }
       function zd() {
         return Pd2;
@@ -2018,22 +2018,22 @@
           var b = Md2[a.key] || a.key;
           if ("Unidentified" !== b) return b;
         }
-        return "keypress" === a.type ? (a = od2(a), 13 === a ? "Enter" : String.fromCharCode(a)) : "keydown" === a.type || "keyup" === a.type ? Nd[a.keyCode] || "Unidentified" : "";
+        return "keypress" === a.type ? (a = od(a), 13 === a ? "Enter" : String.fromCharCode(a)) : "keydown" === a.type || "keyup" === a.type ? Nd[a.keyCode] || "Unidentified" : "";
       }, code: 0, location: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, repeat: 0, locale: 0, getModifierState: zd, charCode: function(a) {
-        return "keypress" === a.type ? od2(a) : 0;
+        return "keypress" === a.type ? od(a) : 0;
       }, keyCode: function(a) {
         return "keydown" === a.type || "keyup" === a.type ? a.keyCode : 0;
       }, which: function(a) {
-        return "keypress" === a.type ? od2(a) : "keydown" === a.type || "keyup" === a.type ? a.keyCode : 0;
+        return "keypress" === a.type ? od(a) : "keydown" === a.type || "keyup" === a.type ? a.keyCode : 0;
       } });
-      var Rd2 = rd(Qd2);
-      var Sd = A2({}, Ad2, { pointerId: 0, width: 0, height: 0, pressure: 0, tangentialPressure: 0, tiltX: 0, tiltY: 0, twist: 0, pointerType: 0, isPrimary: 0 });
-      var Td2 = rd(Sd);
+      var Rd = rd(Qd2);
+      var Sd = A2({}, Ad, { pointerId: 0, width: 0, height: 0, pressure: 0, tangentialPressure: 0, tiltX: 0, tiltY: 0, twist: 0, pointerType: 0, isPrimary: 0 });
+      var Td = rd(Sd);
       var Ud = A2({}, ud2, { touches: 0, targetTouches: 0, changedTouches: 0, altKey: 0, metaKey: 0, ctrlKey: 0, shiftKey: 0, getModifierState: zd });
-      var Vd2 = rd(Ud);
+      var Vd = rd(Ud);
       var Wd = A2({}, sd2, { propertyName: 0, elapsedTime: 0, pseudoElement: 0 });
       var Xd = rd(Wd);
-      var Yd2 = A2({}, Ad2, {
+      var Yd2 = A2({}, Ad, {
         deltaX: function(a) {
           return "deltaX" in a ? a.deltaX : "wheelDeltaX" in a ? -a.wheelDeltaX : 0;
         },
@@ -2044,7 +2044,7 @@
         deltaMode: 0
       });
       var Zd2 = rd(Yd2);
-      var $d2 = [9, 13, 27, 32];
+      var $d = [9, 13, 27, 32];
       var ae3 = ia2 && "CompositionEvent" in window;
       var be3 = null;
       ia2 && "documentMode" in document && (be3 = document.documentMode);
@@ -2055,7 +2055,7 @@
       function ge2(a, b) {
         switch (a) {
           case "keyup":
-            return -1 !== $d2.indexOf(b.keyCode);
+            return -1 !== $d.indexOf(b.keyCode);
           case "keydown":
             return 229 !== b.keyCode;
           case "keypress":
@@ -2086,7 +2086,7 @@
         }
       }
       function ke3(a, b) {
-        if (ie3) return "compositionend" === a || !ae3 && ge2(a, b) ? (a = nd(), md2 = ld2 = kd2 = null, ie3 = false, a) : null;
+        if (ie3) return "compositionend" === a || !ae3 && ge2(a, b) ? (a = nd(), md2 = ld2 = kd = null, ie3 = false, a) : null;
         switch (a) {
           case "paste":
             return null;
@@ -2109,7 +2109,7 @@
       }
       function ne3(a, b, c, d) {
         Eb(d);
-        b = oe3(b, "onChange");
+        b = oe2(b, "onChange");
         0 < b.length && (c = new td2("onChange", "change", null, c, d), a.push({ event: c, listeners: b }));
       }
       var pe3 = null;
@@ -2140,7 +2140,7 @@
       var xe3;
       var ye3;
       var ze3;
-      function Ae3() {
+      function Ae2() {
         pe3 && (pe3.detachEvent("onpropertychange", Be3), qe3 = pe3 = null);
       }
       function Be3(a) {
@@ -2151,12 +2151,12 @@
         }
       }
       function Ce3(a, b, c) {
-        "focusin" === a ? (Ae3(), pe3 = b, qe3 = c, pe3.attachEvent("onpropertychange", Be3)) : "focusout" === a && Ae3();
+        "focusin" === a ? (Ae2(), pe3 = b, qe3 = c, pe3.attachEvent("onpropertychange", Be3)) : "focusout" === a && Ae2();
       }
-      function De3(a) {
+      function De2(a) {
         if ("selectionchange" === a || "keyup" === a || "keydown" === a) return te3(qe3);
       }
-      function Ee3(a, b) {
+      function Ee2(a, b) {
         if ("click" === a) return te3(b);
       }
       function Fe2(a, b) {
@@ -2254,7 +2254,7 @@
       var Te3 = false;
       function Ue3(a, b, c) {
         var d = c.window === c ? c.document : 9 === c.nodeType ? c : c.ownerDocument;
-        Te3 || null == Qe3 || Qe3 !== Xa2(d) || (d = Qe3, "selectionStart" in d && Ne3(d) ? d = { start: d.selectionStart, end: d.selectionEnd } : (d = (d.ownerDocument && d.ownerDocument.defaultView || window).getSelection(), d = { anchorNode: d.anchorNode, anchorOffset: d.anchorOffset, focusNode: d.focusNode, focusOffset: d.focusOffset }), Se3 && Ie3(Se3, d) || (Se3 = d, d = oe3(Re3, "onSelect"), 0 < d.length && (b = new td2("onSelect", "select", null, b, c), a.push({ event: b, listeners: d }), b.target = Qe3)));
+        Te3 || null == Qe3 || Qe3 !== Xa2(d) || (d = Qe3, "selectionStart" in d && Ne3(d) ? d = { start: d.selectionStart, end: d.selectionEnd } : (d = (d.ownerDocument && d.ownerDocument.defaultView || window).getSelection(), d = { anchorNode: d.anchorNode, anchorOffset: d.anchorOffset, focusNode: d.focusNode, focusOffset: d.focusOffset }), Se3 && Ie3(Se3, d) || (Se3 = d, d = oe2(Re3, "onSelect"), 0 < d.length && (b = new td2("onSelect", "select", null, b, c), a.push({ event: b, listeners: d }), b.target = Qe3)));
       }
       function Ve2(a, b) {
         var c = {};
@@ -2418,22 +2418,22 @@
               var k4 = td2, n = a;
               switch (a) {
                 case "keypress":
-                  if (0 === od2(c)) break a;
+                  if (0 === od(c)) break a;
                 case "keydown":
                 case "keyup":
-                  k4 = Rd2;
+                  k4 = Rd;
                   break;
                 case "focusin":
                   n = "focus";
-                  k4 = Fd2;
+                  k4 = Fd;
                   break;
                 case "focusout":
                   n = "blur";
-                  k4 = Fd2;
+                  k4 = Fd;
                   break;
                 case "beforeblur":
                 case "afterblur":
-                  k4 = Fd2;
+                  k4 = Fd;
                   break;
                 case "click":
                   if (2 === c.button) break a;
@@ -2455,24 +2455,24 @@
                 case "dragover":
                 case "dragstart":
                 case "drop":
-                  k4 = Dd2;
+                  k4 = Dd;
                   break;
                 case "touchcancel":
                 case "touchend":
                 case "touchmove":
                 case "touchstart":
-                  k4 = Vd2;
+                  k4 = Vd;
                   break;
                 case $e3:
                 case af:
                 case bf:
-                  k4 = Hd2;
+                  k4 = Hd;
                   break;
                 case cf:
                   k4 = Xd;
                   break;
                 case "scroll":
-                  k4 = vd2;
+                  k4 = vd;
                   break;
                 case "wheel":
                   k4 = Zd2;
@@ -2490,7 +2490,7 @@
                 case "pointerout":
                 case "pointerover":
                 case "pointerup":
-                  k4 = Td2;
+                  k4 = Td;
               }
               var t = 0 !== (b & 4), J2 = !t && "scroll" === a, x2 = t ? null !== h3 ? h3 + "Capture" : null : h3;
               t = [];
@@ -2519,7 +2519,7 @@
                   F2 = "onMouseLeave";
                   x2 = "onMouseEnter";
                   w2 = "mouse";
-                  if ("pointerout" === a || "pointerover" === a) t = Td2, F2 = "onPointerLeave", x2 = "onPointerEnter", w2 = "pointer";
+                  if ("pointerout" === a || "pointerover" === a) t = Td, F2 = "onPointerLeave", x2 = "onPointerEnter", w2 = "pointer";
                   J2 = null == k4 ? h3 : ue3(k4);
                   u = null == n ? h3 : ue3(n);
                   h3 = new t(F2, w2 + "leave", k4, c, e3);
@@ -2556,10 +2556,10 @@
               if ("select" === k4 || "input" === k4 && "file" === h3.type) var na2 = ve3;
               else if (me3(h3)) if (we3) na2 = Fe2;
               else {
-                na2 = De3;
+                na2 = De2;
                 var xa2 = Ce3;
               }
-              else (k4 = h3.nodeName) && "input" === k4.toLowerCase() && ("checkbox" === h3.type || "radio" === h3.type) && (na2 = Ee3);
+              else (k4 = h3.nodeName) && "input" === k4.toLowerCase() && ("checkbox" === h3.type || "radio" === h3.type) && (na2 = Ee2);
               if (na2 && (na2 = na2(a, d2))) {
                 ne3(g2, na2, c, e3);
                 break a;
@@ -2606,8 +2606,8 @@
               ba2 = void 0;
             }
             else ie3 ? ge2(a, c) && (ba2 = "onCompositionEnd") : "keydown" === a && 229 === c.keyCode && (ba2 = "onCompositionStart");
-            ba2 && (de3 && "ko" !== c.locale && (ie3 || "onCompositionStart" !== ba2 ? "onCompositionEnd" === ba2 && ie3 && ($a2 = nd()) : (kd2 = e3, ld2 = "value" in kd2 ? kd2.value : kd2.textContent, ie3 = true)), xa2 = oe3(d2, ba2), 0 < xa2.length && (ba2 = new Ld2(ba2, a, null, c, e3), g2.push({ event: ba2, listeners: xa2 }), $a2 ? ba2.data = $a2 : ($a2 = he3(c), null !== $a2 && (ba2.data = $a2))));
-            if ($a2 = ce3 ? je3(a, c) : ke3(a, c)) d2 = oe3(d2, "onBeforeInput"), 0 < d2.length && (e3 = new Ld2("onBeforeInput", "beforeinput", null, c, e3), g2.push({ event: e3, listeners: d2 }), e3.data = $a2);
+            ba2 && (de3 && "ko" !== c.locale && (ie3 || "onCompositionStart" !== ba2 ? "onCompositionEnd" === ba2 && ie3 && ($a2 = nd()) : (kd = e3, ld2 = "value" in kd ? kd.value : kd.textContent, ie3 = true)), xa2 = oe2(d2, ba2), 0 < xa2.length && (ba2 = new Ld(ba2, a, null, c, e3), g2.push({ event: ba2, listeners: xa2 }), $a2 ? ba2.data = $a2 : ($a2 = he3(c), null !== $a2 && (ba2.data = $a2))));
+            if ($a2 = ce3 ? je3(a, c) : ke3(a, c)) d2 = oe2(d2, "onBeforeInput"), 0 < d2.length && (e3 = new Ld("onBeforeInput", "beforeinput", null, c, e3), g2.push({ event: e3, listeners: d2 }), e3.data = $a2);
           }
           se3(g2, b);
         });
@@ -2615,7 +2615,7 @@
       function tf(a, b, c) {
         return { instance: a, listener: b, currentTarget: c };
       }
-      function oe3(a, b) {
+      function oe2(a, b) {
         for (var c = b + "Capture", d = []; null !== a; ) {
           var e2 = a, f2 = e2.stateNode;
           5 === e2.tag && null !== f2 && (e2 = f2, f2 = Kb(a, c), null != f2 && d.unshift(tf(a, f2, e2)), f2 = Kb(a, b), null != f2 && d.push(tf(a, f2, e2)));
@@ -2674,14 +2674,14 @@
           if (e2 && 8 === e2.nodeType) if (c = e2.data, "/$" === c) {
             if (0 === d) {
               a.removeChild(e2);
-              bd2(b);
+              bd(b);
               return;
             }
             d--;
           } else "$" !== c && "$?" !== c && "$!" !== c || d++;
           c = e2;
         } while (c);
-        bd2(b);
+        bd(b);
       }
       function Lf(a) {
         for (; null != a; a = a.nextSibling) {
@@ -3671,7 +3671,7 @@
         $h(ai2.bind(null, c, d, a), [a]);
         if (d.getSnapshot !== b || f2 || null !== O2 && O2.memoizedState.tag & 1) {
           c.flags |= 2048;
-          bi2(9, ci2.bind(null, c, d, e2, b), void 0, null);
+          bi(9, ci.bind(null, c, d, e2, b), void 0, null);
           if (null === Q2) throw Error(p(349));
           0 !== (Hh & 30) || di(c, b, e2);
         }
@@ -3683,7 +3683,7 @@
         b = M2.updateQueue;
         null === b ? (b = { lastEffect: null, stores: null }, M2.updateQueue = b, b.stores = [a]) : (c = b.stores, null === c ? b.stores = [a] : c.push(a));
       }
-      function ci2(a, b, c, d) {
+      function ci(a, b, c, d) {
         b.value = c;
         b.getSnapshot = d;
         ei2(b) && fi(a);
@@ -3707,7 +3707,7 @@
         var b = ih(a, 1);
         null !== b && gi2(b, a, 1, -1);
       }
-      function hi2(a) {
+      function hi(a) {
         var b = Th();
         "function" === typeof a && (a = a());
         b.memoizedState = b.baseState = a;
@@ -3716,7 +3716,7 @@
         a = a.dispatch = ii2.bind(null, M2, a);
         return [b.memoizedState, a];
       }
-      function bi2(a, b, c, d) {
+      function bi(a, b, c, d) {
         a = { tag: a, create: b, destroy: c, deps: d, next: null };
         b = M2.updateQueue;
         null === b ? (b = { lastEffect: null, stores: null }, M2.updateQueue = b, b.lastEffect = a.next = a) : (c = b.lastEffect, null === c ? b.lastEffect = a.next = a : (d = c.next, c.next = a, a.next = d, b.lastEffect = a));
@@ -3728,9 +3728,9 @@
       function ki(a, b, c, d) {
         var e2 = Th();
         M2.flags |= a;
-        e2.memoizedState = bi2(1 | b, c, void 0, void 0 === d ? null : d);
+        e2.memoizedState = bi(1 | b, c, void 0, void 0 === d ? null : d);
       }
-      function li2(a, b, c, d) {
+      function li(a, b, c, d) {
         var e2 = Uh();
         d = void 0 === d ? null : d;
         var f2 = void 0;
@@ -3738,24 +3738,24 @@
           var g = N3.memoizedState;
           f2 = g.destroy;
           if (null !== d && Mh(d, g.deps)) {
-            e2.memoizedState = bi2(b, c, f2, d);
+            e2.memoizedState = bi(b, c, f2, d);
             return;
           }
         }
         M2.flags |= a;
-        e2.memoizedState = bi2(1 | b, c, f2, d);
+        e2.memoizedState = bi(1 | b, c, f2, d);
       }
-      function mi2(a, b) {
+      function mi(a, b) {
         return ki(8390656, 8, a, b);
       }
       function $h(a, b) {
-        return li2(2048, 8, a, b);
+        return li(2048, 8, a, b);
       }
       function ni2(a, b) {
-        return li2(4, 2, a, b);
+        return li(4, 2, a, b);
       }
       function oi2(a, b) {
-        return li2(4, 4, a, b);
+        return li(4, 4, a, b);
       }
       function pi2(a, b) {
         if ("function" === typeof b) return a = a(), b(a), function() {
@@ -3767,7 +3767,7 @@
       }
       function qi2(a, b, c) {
         c = null !== c && void 0 !== c ? c.concat([a]) : null;
-        return li2(4, 4, pi2.bind(null, b, a), c);
+        return li(4, 4, pi2.bind(null, b, a), c);
       }
       function ri2() {
       }
@@ -3793,7 +3793,7 @@
         He3(c, b) || (c = yc2(), M2.lanes |= c, rh |= c, a.baseState = true);
         return b;
       }
-      function vi2(a, b) {
+      function vi(a, b) {
         var c = C;
         C = 0 !== c && 4 > c ? c : 4;
         a(true);
@@ -3863,7 +3863,7 @@
       var Oh = { readContext: eh, useCallback: function(a, b) {
         Th().memoizedState = [a, void 0 === b ? null : b];
         return a;
-      }, useContext: eh, useEffect: mi2, useImperativeHandle: function(a, b, c) {
+      }, useContext: eh, useEffect: mi, useImperativeHandle: function(a, b, c) {
         c = null !== c && void 0 !== c ? c.concat([a]) : null;
         return ki(
           4194308,
@@ -3893,11 +3893,11 @@
         var b = Th();
         a = { current: a };
         return b.memoizedState = a;
-      }, useState: hi2, useDebugValue: ri2, useDeferredValue: function(a) {
+      }, useState: hi, useDebugValue: ri2, useDeferredValue: function(a) {
         return Th().memoizedState = a;
       }, useTransition: function() {
-        var a = hi2(false), b = a[0];
-        a = vi2.bind(null, a[1]);
+        var a = hi(false), b = a[0];
+        a = vi.bind(null, a[1]);
         Th().memoizedState = a;
         return [b, a];
       }, useMutableSource: function() {
@@ -3914,14 +3914,14 @@
         e2.memoizedState = c;
         var f2 = { value: c, getSnapshot: b };
         e2.queue = f2;
-        mi2(ai2.bind(
+        mi(ai2.bind(
           null,
           d,
           f2,
           a
         ), [a]);
         d.flags |= 2048;
-        bi2(9, ci2.bind(null, d, f2, c, b), void 0, null);
+        bi(9, ci.bind(null, d, f2, c, b), void 0, null);
         return c;
       }, useId: function() {
         var a = Th(), b = Q2.identifierPrefix;
@@ -4075,7 +4075,7 @@
         }
       }
       var Mi2 = "function" === typeof WeakMap ? WeakMap : Map;
-      function Ni2(a, b, c) {
+      function Ni(a, b, c) {
         c = mh(-1, c);
         c.tag = 3;
         c.payload = { element: null };
@@ -5235,7 +5235,7 @@
             null !== X3 && (Xj ? (a = X3, c = c.stateNode, 8 === a.nodeType ? a.parentNode.removeChild(c) : a.removeChild(c)) : X3.removeChild(c.stateNode));
             break;
           case 18:
-            null !== X3 && (Xj ? (a = X3, c = c.stateNode, 8 === a.nodeType ? Kf(a.parentNode, c) : 1 === a.nodeType && Kf(a, c), bd2(a)) : Kf(X3, c.stateNode));
+            null !== X3 && (Xj ? (a = X3, c = c.stateNode, 8 === a.nodeType ? Kf(a.parentNode, c) : 1 === a.nodeType && Kf(a, c), bd(a)) : Kf(X3, c.stateNode));
             break;
           case 4:
             d = X3;
@@ -5419,7 +5419,7 @@
             ck(b, a);
             ek(a);
             if (d & 4 && null !== c && c.memoizedState.isDehydrated) try {
-              bd2(b.containerInfo);
+              bd(b.containerInfo);
             } catch (t) {
               W3(a, a.return, t);
             }
@@ -5651,7 +5651,7 @@
                       var m = l2.memoizedState;
                       if (null !== m) {
                         var q2 = m.dehydrated;
-                        null !== q2 && bd2(q2);
+                        null !== q2 && bd(q2);
                       }
                     }
                   }
@@ -6156,7 +6156,7 @@
                     f2.flags |= 65536;
                     b &= -b;
                     f2.lanes |= b;
-                    var x2 = Ni2(f2, k3, b);
+                    var x2 = Ni(f2, k3, b);
                     ph(f2, x2);
                     break a;
                   case 1:
@@ -6449,7 +6449,7 @@
       }
       function Xk(a, b, c) {
         b = Ji2(c, b);
-        b = Ni2(a, b, 1);
+        b = Ni(a, b, 1);
         a = nh(a, b, 1);
         b = R3();
         null !== a && (Ac2(a, 1, b), Dk(a, b));
@@ -7753,66 +7753,10 @@
     let t = (0, import_react4.useContext)(rt2);
     return e2 ? fr(e2) : t;
   }
-  var xn = () => window.instinctFile;
-  function Dt() {
-    let [e2, t] = (0, import_react3.useState)({ ready: false, isOwnerUser: false });
-    return (0, import_react3.useEffect)(() => {
-      let n = false, r = xn();
-      if (!r?.request) {
-        t({ ready: true, isOwnerUser: false });
-        return;
-      }
-      return r.request("context", null).then((o) => {
-        n || t({ ready: true, isOwnerUser: o.isOwnerUser === true });
-      }), () => {
-        n = true;
-      };
-    }, []), e2;
-  }
-  function mr() {
-    let e2 = R2(), [t, n] = (0, import_react3.useState)("idle"), [r, o] = (0, import_react3.useState)(0), i = (0, import_react3.useRef)(null), a = (0, import_react3.useRef)(null), s = (0, import_react3.useRef)(0), l2 = (0, import_react3.useRef)(true);
-    (0, import_react3.useEffect)(() => (l2.current = true, () => {
-      l2.current = false;
-    }), []), (0, import_react3.useEffect)(() => {
-      if (r <= 0) return;
-      let f2 = setTimeout(() => o(Math.max(0, s.current - Date.now())), Math.min(1e3, r));
-      return () => clearTimeout(f2);
-    }, [r]);
-    let c = (0, import_react3.useCallback)((f2) => {
-      if (a.current) return a.current;
-      if (Date.now() < s.current) return Promise.resolve({ status: "rate_limited", retryAfterMs: s.current - Date.now() });
-      let g = xn();
-      if (!g?.request) return i.current = null, n("unavailable"), Promise.resolve({ status: "unavailable" });
-      n("sending");
-      let b = g.request("wake", f2).then((m) => {
-        if (!l2.current) return m;
-        let v = m.status ?? "unknown";
-        n(v);
-        let L2 = m.retryAfterMs ?? 0;
-        return s.current = Date.now() + L2, o(L2), (v === "accepted" || v === "forbidden" || v === "invalid" || v === "conflict" || v === "canceled" || v === "unavailable") && (i.current = null), m;
-      }).finally(() => {
-        a.current = null;
-      });
-      return a.current = b, b;
-    }, []), u = (0, import_react3.useCallback)((f2) => {
-      if (a.current) return a.current;
-      if (i.current) return Promise.resolve({ status: "retry_required" });
-      let g;
-      try {
-        if (g = JSON.stringify(f2.content), g === void 0 || new TextEncoder().encode(g).length > 16 * 1024) throw new Error("Invalid wake content");
-      } catch {
-        return n("invalid"), Promise.resolve({ status: "invalid" });
-      }
-      let b = { operationId: crypto.randomUUID(), content: g };
-      return i.current = b, c(b);
-    }, [c]), d = (0, import_react3.useCallback)(() => i.current ? c(i.current) : Promise.resolve({ status: "idle" }), [c]), p = t === "idle" ? "" : t === "sending" ? e2.sending : t === "accepted" ? e2.wakeAccepted : t === "rate_limited" ? r > 0 ? e2.wakeWait(Math.ceil(r / 1e3)) : e2.wakeRetryNow : t === "unknown" ? e2.wakeUnconfirmed : t === "forbidden" ? e2.wakeForbidden : t === "canceled" ? e2.wakeCanceled : t === "invalid" || t === "conflict" ? e2.wakeFailed : e2.wakeUnavailable;
-    return { wakeAgent: u, retry: d, busy: t === "sending", status: t, message: p, retryAfterMs: r, canRetry: t === "unknown" || t === "rate_limited" };
-  }
   var xl = "root";
   var wl = "Region";
   var It = "Collection";
   var Ft = "Item";
-  var Ni = /^\/_live\/[0-9a-f]{32}\.(jpg|png|webp|gif)$/;
   function Pi() {
     return { values: {}, nodes: { [xl]: { type: wl, props: {}, children: [] } } };
   }
@@ -9753,22 +9697,6 @@
   function St(e2) {
     return ln(() => X2.getData().nodes[e2], void 0);
   }
-  function li(e2) {
-    return ln(() => X2.items(e2), Ns);
-  }
-  var or = "owner";
-  var od = () => `item-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  function ci(e2) {
-    return { add(t, n) {
-      X2.getData().nodes[e2] || X2.write({ actor: or, op: "add", id: e2, type: It });
-      let r = od();
-      return X2.edit({ actor: or, op: "add", id: r, parent: e2, after: n, type: Ft, props: t }), r;
-    }, update(t, n) {
-      X2.edit({ actor: or, op: "update", id: t, props: n });
-    }, remove(t) {
-      X2.edit({ actor: or, op: "remove", id: t });
-    } };
-  }
   function Oe2(e2) {
     return typeof e2 == "string" ? e2 : "";
   }
@@ -9805,263 +9733,7 @@
     let o = n.children.map((i) => (0, import_jsx_runtime13.jsx)($s, { id: i }, i));
     return (0, import_jsx_runtime13.jsx)(ui, { id: t, node: n, children: (0, import_jsx_runtime13.jsx)(vt.Provider, { value: t, children: r(n.props, o) }) });
   });
-  var vd = { label: "Let\u2019s buy this", request: "I want this product. Check the current offer and prepare checkout for the selected variant. Resolve only essential missing choices in our conversation.", kind: "checkout" };
-  function nt2(e2, t) {
-    let n = R2(), r = Dt(), o = mr(), i = (0, import_react23.useRef)(false), [a, s] = (0, import_react23.useState)(null), [l2, c] = (0, import_react23.useState)([]), u = t.photos[0], d = { type: "shopping.action", action: vd, product: { number: e2.number, title: e2.title, brand: e2.brand ?? null, meta: e2.meta ?? null, price: t.price ?? null, merchant: t.merchant ?? null, selection: t.selection ?? null, variant: t.variant ? { title: t.options.map((L2) => t.chosen[L2.name]).join(" / "), price: t.variant.price ?? null, listPrice: t.variant.listPrice ?? null, available: t.variant.available ?? null } : null, photo: u ? { src: u.src.startsWith("data:") ? null : u.src, alt: u.alt } : null } }, p = JSON.stringify(d), f2 = a === p, g = l2.includes(p), b = f2 && ["forbidden", "invalid", "conflict", "unavailable"].includes(o.status), m = async () => {
-      if (!(i.current || o.canRetry || g || b)) {
-        i.current = true, s(p);
-        try {
-          (await o.wakeAgent({ content: d })).status === "accepted" && c(($) => [...$, p]);
-        } finally {
-          i.current = false;
-        }
-      }
-    }, v = async () => {
-      (await o.retry()).status === "accepted" && a && c(($) => [...$, a]);
-    };
-    return { available: r.isOwnerUser && e2.merchant !== void 0, soldOut: t.variant?.available === false, sent: g, sending: f2 && o.busy, disabled: o.busy || o.canRetry || o.retryAfterMs > 0 || g || b, send: m, canRetry: o.canRetry, retryDisabled: o.busy || o.retryAfterMs > 0, retry: v, message: a && !["sending", "accepted"].includes(o.status) ? `${n.buy}: ${o.message}` : "" };
-  }
-  function bd() {
-    return (0, import_jsx_runtime16.jsx)("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: (0, import_jsx_runtime16.jsx)("path", { d: "M20.5 12C20.5 9.76676 19.686 8.06004 18.2871 6.89355C16.8661 5.70886 14.7409 5 12 5C9.25912 5 7.13392 5.70886 5.71288 6.89355C4.31396 8.06004 3.49999 9.76677 3.49999 12C3.49999 12.4778 3.67754 13.2204 3.91698 13.9678C4.14619 14.6832 4.39417 15.2886 4.45995 15.4463C4.47153 15.474 4.45918 15.4447 4.47753 15.4883L4.51269 15.5781L4.55273 15.6973C4.71413 16.2258 4.88032 17.3955 4.10253 18.9609C4.45806 18.9447 4.80995 18.8667 5.14062 18.752C5.48117 18.6338 5.77064 18.4882 5.9746 18.3721C6.07544 18.3146 6.15337 18.2661 6.20312 18.2334C6.22792 18.2171 6.2459 18.2042 6.25585 18.1973C6.25889 18.1952 6.26114 18.1935 6.26269 18.1924C6.57078 17.9671 6.98047 17.9376 7.31835 18.1152C8.64944 18.8149 10.295 19 12 19C14.7409 19 16.8661 18.2911 18.2871 17.1064C19.686 15.94 20.5 14.2332 20.5 12ZM22.5 12C22.5 14.7665 21.4668 17.06 19.5674 18.6436C17.6898 20.2087 15.0646 21 12 21C10.3808 21 8.55858 20.8483 6.91699 20.1357C6.63773 20.2919 6.25326 20.4829 5.79589 20.6416C4.84476 20.9715 3.45924 21.2047 2.07226 20.5479C1.80018 20.419 1.59992 20.1742 1.52831 19.8818C1.45679 19.5894 1.52128 19.28 1.70312 19.04C2.39144 18.1322 2.60883 17.4279 2.66894 16.9775C2.72939 16.5244 2.63731 16.2736 2.63476 16.2666L2.63378 16.2646C2.63187 16.2601 2.63059 16.2546 2.62695 16.2461C2.62373 16.2386 2.61901 16.2282 2.61425 16.2168L2.61327 16.2158C2.53665 16.0321 2.2661 15.369 2.01269 14.5781C1.76944 13.8189 1.49999 12.8165 1.49999 12C1.49999 9.23347 2.5332 6.93995 4.43261 5.35645C6.31017 3.79128 8.93544 3 12 3C15.0646 3 17.6898 3.79129 19.5674 5.35645C21.4668 6.93996 22.5 9.23348 22.5 12Z" }) });
-  }
-  function yd(e2) {
-    return { idle: { icon: (0, import_jsx_runtime16.jsx)(bd, {}), label: e2.buy, shortLabel: e2.buyShort, variant: "active" }, sending: { icon: (0, import_jsx_runtime16.jsx)(ns, { className: "file-spin", size: 16 }), label: e2.sending, variant: "disabled" }, sent: { icon: (0, import_jsx_runtime16.jsx)(Yn, { size: 16 }), label: e2.sentToInstinct, shortLabel: e2.sent, variant: "disabled" } };
-  }
-  function Ee2({ state: e2 }) {
-    let t = R2(), n = (0, import_react23.useMemo)(() => yd(t), [t]);
-    return e2.available ? (0, import_jsx_runtime16.jsxs)("div", { className: "file-product-actions", children: [e2.soldOut ? (0, import_jsx_runtime16.jsx)(ne2, { className: "file-product-action", pill: true, "data-kind": "checkout", disabled: true, children: t.soldOut }) : (0, import_jsx_runtime16.jsx)(ne2, { className: "file-product-action", variant: "primary", pill: true, "data-kind": "checkout", "data-sent": e2.sent, disabled: e2.disabled, onClick: () => {
-      e2.send();
-    }, states: n, state: e2.sending ? "sending" : e2.sent ? "sent" : "idle" }), e2.message && (0, import_jsx_runtime16.jsxs)("p", { className: "file-caption", role: "status", children: [e2.message, e2.canRetry && (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [" ", (0, import_jsx_runtime16.jsx)("button", { type: "button", disabled: e2.retryDisabled, onClick: () => {
-      e2.retry();
-    }, children: t.retry })] })] }), (0, import_jsx_runtime16.jsx)("p", { className: "file-visually-hidden", role: "status", children: e2.sent ? t.sentToInstinct : "" })] }) : null;
-  }
-  var Es = (e2, t) => Object.entries(t).every(([n, r]) => e2.options[n] === r);
-  function Is(e2, t = String) {
-    let n = e2.filter((r) => r !== void 0);
-    return n.length > 0 && n.every((r) => t(r) === t(n[0])) ? n[0] : void 0;
-  }
-  var kd = (e2) => e2.map((t) => t.src).join(" ");
-  var As = (e2) => Is(e2.map((t) => t.photos?.length ? t.photos : void 0), kd);
-  function Ld({ options: e2, swatches: t, chosen: n, unresolved: r, variants: o, variant: i }, a) {
-    if (!o.some((u) => u.available !== void 0 || u.low !== void 0)) return;
-    if (r.length > 0) return { text: a.chooseToCheckStock(r[0]) };
-    if (!i) return;
-    let s = e2.map((u) => n[u.name]), l2 = e2.filter((u) => u !== t).map((u) => n[u.name]), c = (l2.length > 0 ? l2 : s).join(", ");
-    if (i.available === false) return { tone: "is-out", text: a.soldOutIn(s.join(", ")) };
-    if (i.low !== void 0) return { tone: "is-low", text: a.onlyLeftIn(i.low, c) };
-    if (i.available) return { tone: "is-in", text: a.inStockIn(c) };
-  }
-  function mi(e2, t, n) {
-    let r = e2.options ?? [], o = r.length > 0 ? e2.variants ?? [] : [], i = e2.selection, a = r.find((M2) => M2.values.length > 0 && M2.values.every((T) => T.swatch)), s = r.length === 0 ? i?.options ?? {} : Object.fromEntries(r.flatMap((M2) => {
-      let T = t[M2.name] ?? i?.options[M2.name] ?? (M2.values.length === 1 ? M2.values[0].value : void 0);
-      return T !== void 0 && M2.values.some((j) => j.value === T) ? [[M2.name, T]] : [];
-    })), l2 = r.length === 0 ? i?.unresolvedOptions ?? [] : r.filter((M2) => s[M2.name] === void 0).map((M2) => M2.name), c = o.filter((M2) => Es(M2, s)), u = r.length > 0 && l2.length === 0 ? c[0] : void 0, d = a ? s[a.name] : void 0, p = As(c) ?? (a && d !== void 0 ? As(o.filter((M2) => M2.options[a.name] === d)) : void 0) ?? e2.photos, f2 = c.filter((M2) => M2.price !== void 0), g = f2.length > 0 && f2.every((M2) => M2.price === f2[0].price) ? f2[0].price : void 0, b = g !== void 0 && f2.every((M2) => M2.listPrice === f2[0].listPrice) ? f2[0].listPrice : void 0, m = (M2, T) => o.filter((j) => Es(j, { ...s, [M2]: T })), v = Object.entries(t).every(([M2, T]) => i?.options[M2] === T), L2 = u?.id ?? (v ? i?.variantId : void 0), $ = Object.fromEntries(Object.entries(i?.options ?? {}).filter(([M2]) => !r.some((T) => T.name === M2)));
-    return { options: r, swatches: a, swatch: d, chosen: s, unresolved: l2, variant: u, photos: p, price: g ?? e2.price, listPrice: b, merchant: e2.merchant && { name: e2.merchant.name, url: Is(c.map((M2) => M2.url)) ?? e2.merchant.url }, stock: Ld({ options: r, swatches: a, chosen: s, unresolved: l2, variants: o, variant: u }, n), soldOut: (M2, T) => {
-      let j = m(M2, T);
-      return j.length > 0 && j.every((O2) => O2.available === false);
-    }, offered: (M2, T) => o.length === 0 || m(M2, T).length > 0, selection: r.length === 0 ? i : { ...i?.productId !== void 0 && { productId: i.productId }, ...L2 !== void 0 && { variantId: L2 }, options: { ...$, ...s }, unresolvedOptions: l2, ...i?.quantity !== void 0 && { quantity: i.quantity } } };
-  }
-  function hi(e2) {
-    let t = R2(), [n, r] = (0, import_react25.useState)({});
-    return e2.map((o) => ({ ...mi(o, n[o.number] ?? {}, t), choose: (i, a) => r((s) => ({ ...s, [o.number]: { ...s[o.number], [i]: a } })) }));
-  }
-  function Ae2(e2) {
-    return hi([e2])[0];
-  }
-  function dn({ photos: e2, label: t, onOpen: n }) {
-    let r = R2(), o = Te2(), i = e2.map((a, s) => (0, import_jsx_runtime18.jsx)("button", { type: "button", className: "file-product-zoom", "aria-label": r.fullScreen(a.alt), onClick: () => n(s), children: (0, import_jsx_runtime18.jsx)("img", { src: a.src, alt: a.alt, style: K(a), loading: "lazy" }) }, a.src));
-    return e2.length > 1 ? (0, import_jsx_runtime18.jsx)(Qn, { ...o, bleed: true, className: "file-photos", "data-layout": "strip", role: "region", "aria-label": t, tabIndex: 0, children: i }) : (0, import_jsx_runtime18.jsx)("div", { ...o, className: "file-photos is-single", "data-layout": "strip", role: "region", "aria-label": t, children: i });
-  }
-  var vi = 320;
-  var js = (e2) => e2.detail || !e2.note ? "detail" : "note";
-  var Rt = (e2) => e2[js(e2)] ?? "";
-  var De2 = (e2) => !!(e2.photo || e2.photos.length > 0 || e2.price || e2.was || e2.store || e2.rating !== void 0 || e2.badge || e2.url);
-  var Zs = (e2) => e2 && /^https?:/i.test(e2) ? tn(e2) : void 0;
-  var Bs = (e2) => e2 && Ni.test(e2) ? e2 : Zs(e2);
-  var oe2 = (e2) => typeof e2 == "string" && e2.trim() ? e2 : void 0;
-  var _s = (e2) => typeof e2 == "number" && Number.isFinite(e2) ? e2 : void 0;
-  function zs(e2, t) {
-    if (typeof e2 == "string") {
-      let o = Bs(e2);
-      return o ? { src: o, alt: t } : void 0;
-    }
-    if (!e2 || typeof e2 != "object") return;
-    let n = e2, r = Bs(oe2(n.src));
-    if (r) return { src: r, alt: oe2(n.alt) ?? t, fit: n.fit === "contain" || n.fit === "cover" ? n.fit : void 0, position: oe2(n.position), background: oe2(n.background) };
-  }
-  var qs = /* @__PURE__ */ new WeakMap();
-  function Rd(e2) {
-    let t = qs.get(e2);
-    if (t) return t;
-    let n = e2, r = oe2(n.title) ?? "", o = Array.isArray(n.photos) ? n.photos.flatMap((s) => zs(s, r) ?? []) : [], i = zs(n.photo, r), a = { id: e2.id, title: r, detail: oe2(n.detail), note: oe2(n.note), done: n.done === true, photo: i, photos: o.length > 0 ? o : i ? [i] : [], price: oe2(n.price), was: oe2(n.was), store: oe2(n.store), rating: _s(n.rating), reviews: _s(n.reviews), badge: oe2(n.badge), url: oe2(n.url) };
-    return qs.set(e2, a), a;
-  }
-  var Ks = 22;
-  function fn(e2) {
-    if (!e2) return;
-    let t = e2.style.height || `${Ks}px`, n = e2.style.transition;
-    e2.style.transition = "none", e2.style.height = "auto";
-    let r = `${e2.scrollHeight}px`;
-    e2.style.height = t, e2.getBoundingClientRect(), e2.style.transition = n, e2.style.height = r;
-  }
-  function ur(e2) {
-    e2 && (e2.style.height = `${Ks}px`);
-  }
-  function bi(e2, t, n) {
-    (0, import_react22.useEffect)(() => {
-      if (!t) return;
-      let r = (o) => {
-        e2.current?.contains(o.target) || n();
-      };
-      return document.addEventListener("pointerdown", r), () => document.removeEventListener("pointerdown", r);
-    });
-  }
-  function Td(e2) {
-    let t = typeof window < "u" && !!window.instinctFile, { ready: n, isOwnerUser: r } = Dt(), o = !!St(e2), i = !t || n && r;
-    return { editable: i, addable: i && (!t || o) };
-  }
-  function $d({ collection: e2, checks: t = false }) {
-    let { editable: n, addable: r } = Td(e2), o = li(e2), i = (0, import_react22.useMemo)(() => o.map(Rd), [o]), a = (0, import_react22.useMemo)(() => ci(e2), [e2]), s = R2(), [l2, c] = (0, import_react22.useState)(null), [u, d] = (0, import_react22.useState)(false), [p, f2] = (0, import_react22.useState)(false), [g, b] = (0, import_react22.useState)(false), m = (0, import_react22.useRef)(false), v = (0, import_react22.useRef)(null), L2 = l2 ? i.findIndex((P2) => P2.id === l2.id) : -1;
-    (0, import_react22.useEffect)(() => {
-      l2 && !l2.lifted && !m.current && (v.current?.getBoundingClientRect(), c({ ...l2, lifted: true }));
-    }, [l2]), (0, import_react22.useEffect)(() => {
-      u && (v.current?.getBoundingClientRect(), f2(true));
-    }, [u]), (0, import_react22.useEffect)(() => {
-      l2 && L2 === -1 && (m.current = false, c(null));
-    }, [l2, L2]);
-    let $ = (P2) => {
-      !l2 && !u && c({ id: P2, lifted: false });
-    }, M2 = (P2) => {
-      !l2 || m.current || (m.current = true, Od(v.current?.querySelector(`[data-live-id="${CSS.escape(l2.id)}"]`)), c({ ...l2, lifted: false }), setTimeout(() => {
-        P2?.(), m.current = false, c(null);
-      }, vi));
-    }, T = !!l2?.lifted, j = u && p, O2 = (P2) => t ? (0, import_jsx_runtime19.jsx)(Hd, { done: !!P2.done, label: P2.title, onToggle: n ? () => a.update(P2.id, { done: P2.done ? null : true }) : void 0 }) : void 0;
-    return (0, import_jsx_runtime19.jsxs)("ul", { ref: v, ...en(e2), className: "file-list", "data-checks": t ? "" : void 0, children: [i.map((P2, x2) => {
-      let S = l2?.id === P2.id;
-      return (0, import_jsx_runtime19.jsx)("li", { ...en(P2.id, { mark: "stroke" }), className: "file-list-row", "data-above": T && x2 < L2 || j ? "" : void 0, "data-lifted": S && T ? "" : void 0, "data-quiet-line": T && (x2 === L2 || x2 === L2 + 1) ? "" : void 0, children: S && !De2(P2) ? (0, import_jsx_runtime19.jsx)(Ws, { item: P2, check: O2(P2), lifted: T, menu: [{ label: s.listDelete, destructive: true, onSelect: () => M2(() => a.remove(P2.id)) }], onDone: (C) => M2(() => Ed(a, P2, C)) }) : (0, import_jsx_runtime19.jsx)(Ad, { item: P2, check: O2(P2), open: S, lifted: S && T, edits: n ? a : void 0, onOpen: n || De2(P2) ? () => $(P2.id) : void 0, onClose: M2 }) }, P2.id);
-    }), r && (0, import_jsx_runtime19.jsx)("li", { className: "file-list-row file-list-add-row", "data-above": j ? "" : void 0, "data-quiet-line": j || T && L2 === i.length - 1 ? "" : void 0, "data-hidden": l2 ? "" : void 0, children: u ? (0, import_jsx_runtime19.jsx)(Ws, { lifted: p, onAdd: (P2) => a.add(P2), onDone: (P2) => {
-      f2(false), setTimeout(() => {
-        P2 && a.add(P2), d(false), b(!!P2);
-      }, vi);
-    } }) : (0, import_jsx_runtime19.jsxs)("button", { type: "button", className: "file-list-add", "data-returning": g ? "" : void 0, disabled: !!l2, onClick: () => d(true), children: [(0, import_jsx_runtime19.jsx)(To, { size: 16 }), (0, import_jsx_runtime19.jsx)("span", { children: s.listAdd })] }) })] });
-  }
-  function Od(e2) {
-    if (!e2 || e2.getBoundingClientRect().top >= 0) return;
-    let t = e2.nextElementSibling ?? e2, n = () => t === e2 ? e2.getBoundingClientRect().bottom : t.getBoundingClientRect().top, r = n(), o = performance.now() + vi * 2, i = () => {
-      let a = n() - r;
-      Math.abs(a) >= 0.5 && window.scrollBy(0, a), performance.now() < o && requestAnimationFrame(i);
-    };
-    requestAnimationFrame(i);
-  }
-  function Ed(e2, t, n) {
-    if (!n) {
-      e2.remove(t.id);
-      return;
-    }
-    n.title === t.title && (n.detail ?? "") === Rt(t) || e2.update(t.id, { title: n.title, [js(t)]: n.detail ?? null });
-  }
-  function Gs() {
-    return (0, import_jsx_runtime19.jsx)("span", { "aria-hidden": "true", className: "file-list-pillow" });
-  }
-  function Ws({ item: e2, check: t, lifted: n, menu: r, onAdd: o, onDone: i }) {
-    let a = R2(), s = o !== void 0, [l2, c] = (0, import_react22.useState)(e2?.title ?? ""), [u, d] = (0, import_react22.useState)(e2 ? Rt(e2) : ""), p = (0, import_react22.useRef)(null), f2 = (0, import_react22.useRef)(null), g = (0, import_react22.useRef)(null), b = (0, import_react22.useRef)(false), m = (0, import_react22.useRef)(null), v = () => {
-      let [O2, P2] = [l2.trim(), u.trim()];
-      return O2 ? { title: O2, ...P2 ? { detail: P2 } : {} } : P2 ? { title: P2 } : null;
-    }, L2 = (O2 = v()) => {
-      b.current || (b.current = true, !e2 && O2 === null ? m.current = null : e2 && O2 === null ? m.current = { title: e2.title, detail: Rt(e2) } : O2 && (m.current = { title: O2.title, detail: O2.detail ?? "" }), ur(f2.current), ur(g.current), i(O2));
-    };
-    bi(p, true, () => L2()), (0, import_react22.useEffect)(() => {
-      let O2 = f2.current;
-      O2.focus(), O2.setSelectionRange(O2.value.length, O2.value.length);
-    }, []), (0, import_react22.useEffect)(() => {
-      n && (fn(f2.current), fn(g.current));
-    }, [n]);
-    let $ = (O2) => {
-      if (O2.key === "Escape") O2.preventDefault(), e2 ? (c(e2.title), d(Rt(e2)), L2({ title: e2.title, detail: Rt(e2) || void 0 })) : L2(null);
-      else if (O2.key === "Enter" && !O2.nativeEvent.isComposing) {
-        O2.preventDefault();
-        let P2 = v();
-        o && P2 ? (o(P2), c(""), d(""), ur(f2.current), ur(g.current), f2.current?.focus()) : L2(P2);
-      }
-    }, M2 = m.current ?? { title: l2, detail: u }, T = n || !!M2.detail.trim(), j = (O2, P2, x2, S, C) => (0, import_jsx_runtime19.jsx)("textarea", { ref: O2, rows: 1, className: P2, "data-hidden": !s && !n ? "" : void 0, "aria-label": x2, placeholder: x2 === a.listItem ? a.listAdd : a.listDetail, enterKeyHint: s ? "next" : "done", value: S, onKeyDown: $, onChange: (B2) => {
-      C(B2.target.value), fn(B2.target);
-    } });
-    return (0, import_jsx_runtime19.jsxs)("div", { ref: p, className: "file-list-editor", "data-lifted": n ? "" : void 0, "data-done": e2?.done ? "" : void 0, children: [(0, import_jsx_runtime19.jsx)(Gs, {}), t, s && (0, import_jsx_runtime19.jsxs)("span", { "aria-hidden": "true", className: "file-list-lead", "data-gone": n || m.current ? "" : void 0, children: [(0, import_jsx_runtime19.jsx)(To, { size: 16 }), (0, import_jsx_runtime19.jsx)("span", { className: "file-list-lead-check" })] }), (0, import_jsx_runtime19.jsxs)("div", { className: "file-list-fields", children: [!s && (0, import_jsx_runtime19.jsxs)("span", { "aria-hidden": "true", className: "file-list-ghost", children: [(0, import_jsx_runtime19.jsx)("span", { className: "file-list-title", children: M2.title }), M2.detail.trim() && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-sub", children: M2.detail })] }), j(f2, "file-list-field file-list-title", a.listItem, l2, c), (0, import_jsx_runtime19.jsx)("div", { className: "file-list-detail", "data-open": T ? "" : void 0, children: (0, import_jsx_runtime19.jsx)("div", { className: "file-list-detail-inner", children: j(g, "file-list-field file-list-sub", a.listDetail, u, d) }) })] }), r && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-fades-in", children: (0, import_jsx_runtime19.jsx)(Xs, { entries: r }) })] });
-  }
-  function Ad({ item: e2, check: t, open: n, lifted: r, edits: o, onOpen: i, onClose: a }) {
-    let s = R2(), l2 = (0, import_react22.useRef)(null), c = e2.photos, u = e2.photo ?? c[0], d = e2.note?.trim(), p = De2(e2) && !!(e2.price || e2.was || e2.rating !== void 0), f2 = De2(e2) ? d || e2.detail : Rt(e2) || void 0;
-    bi(l2, r, () => a()), (0, import_react22.useEffect)(() => {
-      if (!r) return;
-      let m = (v) => {
-        v.key === "Escape" && a();
-      };
-      return document.addEventListener("keydown", m), () => document.removeEventListener("keydown", m);
-    }, [r, a]);
-    let g = Zs(e2.url), b = [...g ? [{ label: s.listOpenLink, href: g }] : [], ...o ? [{ label: s.listDelete, destructive: true, onSelect: () => a(() => o.remove(e2.id)) }] : []];
-    return (0, import_jsx_runtime19.jsxs)("div", { ref: l2, className: "file-list-card", "data-lifted": r ? "" : void 0, "data-done": e2.done ? "" : void 0, "data-product": De2(e2) ? "" : void 0, children: [(0, import_jsx_runtime19.jsx)(Gs, {}), t, (0, import_jsx_runtime19.jsxs)("div", { className: "file-list-stack", children: [(0, import_jsx_runtime19.jsxs)("div", { className: "file-list-summary", "data-card": De2(e2) ? "" : void 0, children: [i && (0, import_jsx_runtime19.jsx)("button", { type: "button", className: "file-list-hit", "aria-label": o ? s.listEdit(e2.title) : e2.title, "aria-expanded": r, onClick: i }), (0, import_jsx_runtime19.jsxs)("span", { className: "file-list-text", children: [(0, import_jsx_runtime19.jsx)("span", { className: "file-list-title file-list-held", children: e2.title }), p ? (0, import_jsx_runtime19.jsxs)("span", { className: "file-list-sub file-list-fades file-list-price-line", children: [e2.price && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-price", children: e2.price }), e2.was && (0, import_jsx_runtime19.jsx)("s", { className: "file-list-was", children: e2.was }), e2.rating !== void 0 && (0, import_jsx_runtime19.jsx)(Ys, { rating: e2.rating, reviews: e2.reviews })] }) : f2 && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-sub file-list-fades", "data-note": d && De2(e2) ? "" : void 0, children: f2 })] }), u && (0, import_jsx_runtime19.jsx)("img", { className: "file-list-thumb file-list-fades", src: u.src, alt: "", style: K(u) })] }), De2(e2) && (0, import_jsx_runtime19.jsx)("div", { className: "file-list-reveal", children: (0, import_jsx_runtime19.jsx)("div", { className: "file-list-reveal-inner", children: n && (0, import_jsx_runtime19.jsx)(Dd, { item: e2, photo: u, photos: c, link: g, twoLines: p || !!f2, menu: b, onNote: o ? (m) => o.update(e2.id, { note: m || null }) : void 0 }) }) })] })] });
-  }
-  function Dd({ item: e2, photo: t, photos: n, link: r, twoLines: o, menu: i, onNote: a }) {
-    let s = R2(), [l2, c] = (0, import_react22.useState)(e2.note ?? ""), [u, d] = (0, import_react22.useState)(null), p = n, f2 = (0, import_react22.useRef)(null);
-    (0, import_react22.useEffect)(() => fn(f2.current), []);
-    let g = e2.store ?? (r ? new URL(r).hostname : void 0), b = r && g ? (0, import_jsx_runtime19.jsxs)("a", { className: "file-list-source", href: r, target: "_blank", rel: "noopener noreferrer", children: [s.viewAt(g), (0, import_jsx_runtime19.jsx)(xt2, { size: 14 })] }) : g && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-source", children: g });
-    return (0, import_jsx_runtime19.jsxs)("div", { className: "file-list-details", "data-two-lines": o ? "" : void 0, children: [(0, import_jsx_runtime19.jsx)("div", { className: "file-list-copy", children: (0, import_jsx_runtime19.jsxs)("div", { className: "file-list-body", children: [(0, import_jsx_runtime19.jsxs)("div", { className: "file-list-head", children: [(0, import_jsx_runtime19.jsx)("span", { className: "file-list-title file-list-swap", children: e2.title }), i.length > 0 && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-shows", children: (0, import_jsx_runtime19.jsx)(Xs, { entries: i }) })] }), (e2.price || e2.was || e2.rating !== void 0) && (0, import_jsx_runtime19.jsxs)("div", { className: "file-list-group", children: [(e2.price || e2.was) && (0, import_jsx_runtime19.jsxs)("span", { className: "file-list-price-line", children: [e2.price && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-price", children: e2.price }), e2.was && (0, import_jsx_runtime19.jsx)("s", { className: "file-list-was", children: e2.was })] }), e2.rating !== void 0 && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-price-line", children: (0, import_jsx_runtime19.jsx)(Ys, { rating: e2.rating, reviews: e2.reviews }) })] }), (0, import_jsx_runtime19.jsxs)("div", { className: "file-list-group file-list-words", children: [e2.detail && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-sub", children: e2.detail }), !a && e2.note && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-sub file-list-note", children: e2.note }), a && (0, import_jsx_runtime19.jsx)("textarea", { ref: f2, rows: 1, className: "file-list-field file-list-note", "aria-label": s.listNote, placeholder: s.listNote, enterKeyHint: "done", value: l2, onChange: (m) => {
-      c(m.target.value), fn(m.target);
-    }, onKeyDown: (m) => {
-      m.key === "Enter" && !m.nativeEvent.isComposing && (m.preventDefault(), m.currentTarget.blur());
-    }, onBlur: () => {
-      l2.trim() !== (e2.note ?? "") && a(l2.trim());
-    } })] }), r && (0, import_jsx_runtime19.jsx)(Vd, { item: e2, photo: t, link: r }), b && (0, import_jsx_runtime19.jsx)("div", { className: "file-list-foot", children: b })] }) }), n.length > 0 && (0, import_jsx_runtime19.jsxs)("div", { className: "file-list-photos", children: [(0, import_jsx_runtime19.jsxs)("div", { className: "file-list-strip file-product-gallery", children: [(0, import_jsx_runtime19.jsx)(dn, { photos: p, label: s.photosOf(e2.title), onOpen: d }), e2.badge && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-badge", children: e2.badge })] }), (0, import_jsx_runtime19.jsx)("div", { className: "file-list-photo-stack", children: p.map((m, v) => (0, import_jsx_runtime19.jsxs)("button", { type: "button", className: "file-list-photo", "aria-label": s.fullScreen(m.alt), onClick: () => d(v), children: [(0, import_jsx_runtime19.jsx)("img", { src: m.src, alt: m.alt, style: K(m), loading: "lazy" }), v === 0 && e2.badge && (0, import_jsx_runtime19.jsx)("span", { className: "file-list-badge", children: e2.badge })] }, m.src)) })] }), n.length > 1 && (0, import_jsx_runtime19.jsx)(Fd, {}), u !== null && (0, import_jsx_runtime19.jsx)(xe2, { photos: p, start: u, title: e2.title, onClose: () => d(null) })] });
-  }
   var Us = [0, 1, 2, 3, 4].map((e2) => (0, import_jsx_runtime19.jsx)(os, { size: 12 }, e2));
-  function Id(e2, t, n) {
-    return { number: 1, title: e2.title, brand: e2.store, meta: e2.detail, price: e2.price, note: e2.note, badge: e2.badge, photos: t ? [t] : [], merchant: n ? { name: e2.store ?? new URL(n).hostname, url: n } : void 0 };
-  }
-  function Fd() {
-    let e2 = R2(), t = (0, import_react22.useRef)(null), n = (0, import_react22.useRef)(null), [r, o] = (0, import_react22.useState)(null), i = () => t.current.closest(".file-list-reveal-inner"), a = (l2) => {
-      let c = l2.getBoundingClientRect().top - l2.scrollTop;
-      return [...l2.querySelectorAll(".file-list-photo-stack > .file-list-photo")].map((u) => u.getBoundingClientRect().top - c - 12);
-    };
-    (0, import_react22.useEffect)(() => {
-      let l2 = i(), c = l2.parentElement, u = () => {
-        n.current = null;
-      }, d = () => {
-        n.current !== null && Math.abs(l2.scrollTop - n.current) < 2 && u();
-        let p = l2.scrollHeight - l2.clientHeight, f2 = a(l2), g = f2[f2.length - 1] ?? 0;
-        o(p < 2 ? null : { atStart: l2.scrollTop < 2, atEnd: l2.scrollTop > Math.min(p, g) - 2 });
-      };
-      d(), l2.addEventListener("scroll", d, { passive: true });
-      for (let p of Lt) l2.addEventListener(p, u, { passive: true });
-      return l2.addEventListener("load", d, true), c.addEventListener("transitionend", d), window.addEventListener("resize", d), () => {
-        l2.removeEventListener("scroll", d);
-        for (let p of Lt) l2.removeEventListener(p, u);
-        l2.removeEventListener("load", d, true), c.removeEventListener("transitionend", d), window.removeEventListener("resize", d);
-      };
-    }, []);
-    let s = (l2) => {
-      let c = i(), u = a(c), d = n.current ?? c.scrollTop, p = l2 > 0 ? u.find((g) => g > d + 2) : [...u].reverse().find((g) => g < d - 2), f2 = Math.min(c.scrollHeight - c.clientHeight, Math.max(0, p ?? (l2 > 0 ? c.scrollHeight : 0)));
-      n.current = f2, c.scrollTo({ top: f2, behavior: "smooth" });
-    };
-    return (0, import_jsx_runtime19.jsx)("div", { ref: t, className: "file-list-photo-arrows", children: r && (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [(0, import_jsx_runtime19.jsx)("button", { type: "button", className: "file-strip-arrow", "aria-label": e2.previousPhoto, disabled: r.atStart, onClick: () => s(-1), children: bt2 }), (0, import_jsx_runtime19.jsx)("button", { type: "button", className: "file-strip-arrow", "aria-label": e2.nextPhoto, disabled: r.atEnd, onClick: () => s(1), children: yt })] }) });
-  }
-  function Vd({ item: e2, photo: t, link: n }) {
-    let r = (0, import_react22.useMemo)(() => Id(e2, t, n), [e2, t, n]), o = nt2(r, Ae2(r));
-    return (0, import_jsx_runtime19.jsx)("div", { className: "file-list-action", children: (0, import_jsx_runtime19.jsx)(Ee2, { state: o }) });
-  }
-  function Ys({ rating: e2, reviews: t }) {
-    let { locale: n } = R2(), r = `${Math.min(Math.max(e2, 0), 5) / 5 * 100}%`;
-    return (0, import_jsx_runtime19.jsxs)("span", { className: "file-list-rating", children: [(0, import_jsx_runtime19.jsx)("span", { children: new Intl.NumberFormat(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(e2) }), (0, import_jsx_runtime19.jsxs)("span", { "aria-hidden": "true", className: "file-list-stars", children: [(0, import_jsx_runtime19.jsx)("span", { className: "file-list-stars-on", style: { width: r }, children: Us }), Us] }), t !== void 0 && (0, import_jsx_runtime19.jsxs)("span", { children: ["(", new Intl.NumberFormat(n, { notation: "compact", maximumFractionDigits: 1 }).format(t).replace(/K$/, "k"), ")"] })] });
-  }
-  function Hd({ done: e2, label: t, onToggle: n }) {
-    return (0, import_jsx_runtime19.jsxs)("button", { type: "button", role: "checkbox", "aria-checked": e2, "aria-label": t, className: "file-list-check", "data-done": e2 ? "" : void 0, disabled: !n, onClick: n, children: [(0, import_jsx_runtime19.jsx)("span", { className: "file-list-check-fill" }), (0, import_jsx_runtime19.jsx)("svg", { width: "12", height: "12", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: (0, import_jsx_runtime19.jsx)("path", { d: "M5 12.5l4.5 4.5L19 7.5", pathLength: 1 }) })] });
-  }
-  function Xs({ entries: e2 }) {
-    let t = R2(), [n, r] = (0, import_react22.useState)(false), o = (0, import_react22.useRef)(null);
-    return bi(o, n, () => r(false)), (0, import_jsx_runtime19.jsxs)("span", { ref: o, className: "file-list-menu-anchor", children: [(0, import_jsx_runtime19.jsx)("button", { type: "button", className: "file-list-more", "aria-label": t.listMore, "aria-haspopup": "menu", "aria-expanded": n, onClick: () => r(!n), children: (0, import_jsx_runtime19.jsx)(rs, { size: 16 }) }), n && (0, import_jsx_runtime19.jsx)("span", { role: "menu", className: "file-list-menu", onKeyDown: (i) => {
-      i.key === "Escape" && r(false);
-    }, children: e2.map((i) => i.href ? (0, import_jsx_runtime19.jsx)("a", { role: "menuitem", className: "file-list-menu-item", href: i.href, target: "_blank", rel: "noopener noreferrer", onClick: () => r(false), children: i.label }, i.label) : (0, import_jsx_runtime19.jsx)("button", { type: "button", role: "menuitem", className: "file-list-menu-item", "data-destructive": i.destructive ? "" : void 0, onClick: () => {
-      r(false), i.onSelect?.();
-    }, children: i.label }, i.label)) })] });
-  }
 
   // ../../opt/files/node_modules/react-router/dist/development/chunk-BV7QT456.mjs
   var React = __toESM(require_react(), 1);
@@ -10173,8 +9845,8 @@
           listener({ action, location: nextLocation, delta });
         }
       },
-      listen(fn2) {
-        listener = fn2;
+      listen(fn) {
+        listener = fn;
         return () => {
           listener = null;
         };
@@ -12586,8 +12258,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (hasNakedIndexParam) {
         params.delete("index");
         indexValues.filter((v) => v).forEach((v) => params.append("index", v));
-        let qs2 = params.toString();
-        path.search = qs2 ? `?${qs2}` : "";
+        let qs = params.toString();
+        path.search = qs ? `?${qs}` : "";
       }
     }
     if ((!action || action === ".") && match.route.index) {
@@ -12874,6 +12546,31 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/App.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var PHONE = "201272160086";
+  var INFO = {
+    contact: [
+      { t: "\u{1F4DE} \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", s: "01272160086" },
+      { t: "\u{1F4AC} \u0627\u0644\u062D\u062C\u0632", s: "\u0643\u0644\u0645\u0646\u064A \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 \u0623\u0648 \u0627\u0628\u0639\u062A\u0644\u064A \u0648\u0627\u062A\u0633\u0627\u0628\u060C \u0648\u0627\u0630\u0643\u0631 \u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u062F\u0631\u0627\u0633\u064A\u0629 \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629" }
+    ],
+    place: [
+      { t: "\u{1F3D9}\uFE0F \u0627\u0644\u0645\u062F\u064A\u0646\u0629", s: "\u0627\u0644\u0645\u062D\u0645\u0648\u062F\u064A\u0629" },
+      { t: "\u{1F4CD} \u0627\u0644\u0645\u0646\u0637\u0642\u0629", s: "\u0627\u0644\u0645\u0646\u0634\u064A\u0629" },
+      { t: "\u{1F9ED} \u0627\u0644\u0639\u0646\u0648\u0627\u0646", s: "\u0627\u0644\u0634\u0627\u0631\u0639 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0644\u0644\u0628\u0646\u0643 \u0627\u0644\u0623\u0647\u0644\u064A \u0627\u0644\u062C\u062F\u064A\u062F\u060C \u062C\u0646\u0628 \u0645\u0643\u062A\u0628\u0629 \u0627\u0644\u0635\u0641\u0648\u0629" }
+    ],
+    about: [
+      { t: "\u{1F464} \u0627\u0644\u0627\u0633\u0645", s: "\u0645\u0633\u062A\u0631 \u0645\u0635\u0637\u0641\u0649 \u062E\u0644\u064A\u0644" },
+      { t: "\u{1F4D6} \u0627\u0644\u062A\u062E\u0635\u0635", s: "\u0627\u0644\u0644\u063A\u0629 \u0627\u0644\u0625\u0646\u062C\u0644\u064A\u0632\u064A\u0629" },
+      { t: "\u{1F3F7}\uFE0F \u0627\u0644\u0645\u0646\u0638\u0645\u0629", s: "MK" }
+    ]
+  };
+  function InfoList({ kind }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("ul", { className: "file-list", children: INFO[kind].map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("li", { className: "file-list-row", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "file-list-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", className: "file-list-pillow" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-stack", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-summary", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "file-list-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-title file-list-held", children: r.t }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-sub file-list-fades", children: r.s })
+      ] }) }) })
+    ] }) }, i)) });
+  }
   var MAX = 6;
   var ordinal = ["\u0627\u0644\u0623\u0648\u0644", "\u0627\u0644\u062B\u0627\u0646\u064A", "\u0627\u0644\u062B\u0627\u0644\u062B", "\u0627\u0644\u0631\u0627\u0628\u0639", "\u0627\u0644\u062E\u0627\u0645\u0633", "\u0627\u0644\u0633\u0627\u062F\u0633"];
   function chime() {
@@ -13155,9 +12852,9 @@ ${lines}`;
         })
       ] }, g.id)) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mk-info", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-box mk-box-contact", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u{1F4DE} \u0627\u0644\u062A\u0648\u0627\u0635\u0644", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)($d, { collection: "contact" }) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-box mk-box-place", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u{1F4CD} \u0627\u0644\u0645\u0643\u0627\u0646", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)($d, { collection: "place" }) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-box mk-box-about", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u{1F393} \u0639\u0646 \u0627\u0644\u0645\u062F\u0631\u0633", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)($d, { collection: "about" }) }) })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-box mk-box-contact", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u{1F4DE} \u0627\u0644\u062A\u0648\u0627\u0635\u0644", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(InfoList, { kind: "contact" }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-box mk-box-place", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u{1F4CD} \u0627\u0644\u0645\u0643\u0627\u0646", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(InfoList, { kind: "place" }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-box mk-box-about", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u{1F393} \u0639\u0646 \u0627\u0644\u0645\u062F\u0631\u0633", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(InfoList, { kind: "about" }) }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "\u0627\u0644\u062D\u062C\u0632 \u0628\u064A\u062A\u0645 \u0628\u0627\u0644\u062A\u0648\u0627\u0635\u0644 \u0627\u0644\u0645\u0628\u0627\u0634\u0631 \u0645\u0639 \u0645\u0633\u062A\u0631 \u0645\u0635\u0637\u0641\u0649." })
     ] });
