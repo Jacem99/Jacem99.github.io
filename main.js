@@ -12547,7 +12547,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var INFO = {
     contact: [
       { t: "\u{1F4DE} \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644", s: "01272160086" },
-      { t: "\u{1F4AC} \u0627\u0644\u062D\u062C\u0632", s: "\u0643\u0644\u0645\u0646\u064A \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 \u0623\u0648 \u0627\u0628\u0639\u062A\u0644\u064A \u0648\u0627\u062A\u0633\u0627\u0628\u060C \u0648\u0627\u0630\u0643\u0631 \u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u062F\u0631\u0627\u0633\u064A\u0629 \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629" }
+      { t: "\u{1F4AC} \u0627\u0644\u062D\u062C\u0632", s: "\u0643\u0644\u0645\u0646\u064A \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 \u0623\u0648 \u0627\u0628\u0639\u062A\u0644\u064A \u0648\u0627\u062A\u0633\u0627\u0628\u060C \u0648\u0627\u0630\u0643\u0631 \u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u062F\u0631\u0627\u0633\u064A\u0629 \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629" },
+      { t: "\u{1F4D8} \u0641\u064A\u0633\u0628\u0648\u0643", s: "Mr. Mustafa Khalil", h: "https://www.facebook.com/mr.mustafa.khalil.2025" },
+      { t: "\u25B6\uFE0F \u064A\u0648\u062A\u064A\u0648\u0628", s: "@\u0639\u0644\u0645\u0647\u0627_\u0627\u0646\u062C\u0644\u064A\u0632\u064A", h: "https://www.youtube.com/@\u0639\u0644\u0645\u0647\u0627_\u0627\u0646\u062C\u0644\u064A\u0632\u064A" },
+      { t: "\u{1F3B5} \u062A\u064A\u0643 \u062A\u0648\u0643", s: "@mr.mustafakhalil", h: "https://www.tiktok.com/@mr.mustafakhalil" }
     ],
     place: [
       { t: "\u{1F3D9}\uFE0F \u0627\u0644\u0645\u062F\u064A\u0646\u0629", s: "\u0627\u0644\u0645\u062D\u0645\u0648\u062F\u064A\u0629" },
@@ -12561,13 +12564,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ]
   };
   function InfoList({ kind }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("ul", { className: "file-list", children: INFO[kind].map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("li", { className: "file-list-row", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "file-list-card", children: [
+    const card = (r) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "file-list-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", className: "file-list-pillow" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-stack", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-summary", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "file-list-text", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-title file-list-held", children: r.t }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-sub file-list-fades", children: r.s })
       ] }) }) })
-    ] }) }, i)) });
+    ] });
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("ul", { className: "file-list", children: INFO[kind].map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("li", { className: "file-list-row", children: r.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { href: r.h, target: "_blank", rel: "noopener noreferrer", style: { display: "block", color: "inherit", textDecoration: "none" }, children: card(r) }) : card(r) }, i)) });
   }
   var MAX = 6;
   var ordinal = ["\u0627\u0644\u0623\u0648\u0644", "\u0627\u0644\u062B\u0627\u0646\u064A", "\u0627\u0644\u062B\u0627\u0644\u062B", "\u0627\u0644\u0631\u0627\u0628\u0639", "\u0627\u0644\u062E\u0627\u0645\u0633", "\u0627\u0644\u0633\u0627\u062F\u0633"];
