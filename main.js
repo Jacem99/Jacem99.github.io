@@ -12510,12 +12510,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           {
             "days": "\u0627\u0644\u0627\u062B\u0646\u064A\u0646 \u0648\u0627\u0644\u062E\u0645\u064A\u0633",
             "time": "\u0627\u0644\u0633\u0627\u0639\u0629 11 \u0635",
-            "href": "https://wa.me/201272160086?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7+%D9%85%D8%B3%D8%AA%D8%B1+%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D9%81%D9%8A+%D8%AA%D8%A7%D9%86%D9%8A%D8%A9+%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7%D8%8C+%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9+%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86+%D9%88%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3+%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9+11."
-          },
-          {
-            "days": "\u0627\u0644\u062C\u0645\u0639\u0629",
-            "time": "\u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0629 2 \u0644\u0640 4 \u0645",
-            "href": "https://wa.me/201272160086?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7+%D9%85%D8%B3%D8%AA%D8%B1+%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D9%81%D9%8A+%D8%AA%D8%A7%D9%86%D9%8A%D8%A9+%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7%D8%8C+%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9+%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9+2+%D9%84%D9%80+4."
+            "days2": "\u0627\u0644\u062C\u0645\u0639\u0629",
+            "time2": "\u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0629 2 \u0644\u0640 4 \u0645",
+            "msg": "\u0627\u0644\u0627\u062B\u0646\u064A\u0646 \u0648\u0627\u0644\u062E\u0645\u064A\u0633 \u0627\u0644\u0633\u0627\u0639\u0629 11 \u0635 \u0648\u0627\u0644\u062C\u0645\u0639\u0629 \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0629 2 \u0644\u0640 4 \u0645",
+            "href": "https://wa.me/201272160086?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D9%85%D8%B3%D8%AA%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7%D8%8C%20%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3%20%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9%2011%20%D8%B5%20%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9%202%20%D9%84%D9%80%204%20%D9%85."
           }
         ]
       }
@@ -12671,7 +12669,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return k3 === 0 ? "t5" : k3 === 1 ? "t6" : "t4";
   };
   var validName = (n) => n.trim().split(/\s+/).filter(Boolean).length >= 3;
-  function BookingForm({ grade, days, time, onClose }) {
+  function BookingForm({ grade, meet, onClose }) {
     const [count, setCount] = (0, import_react30.useState)(1);
     const [sent, setSent] = (0, import_react30.useState)(false);
     const [phase, setPhase] = (0, import_react30.useState)("form");
@@ -12744,7 +12742,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const used = names.slice(0, count);
     const ready = used.every(validName);
     const lines = used.map((n, i) => `${i + 1}. ${n.trim()}`).join("\n");
-    const msg = `\u{1F44B} \u0623\u0647\u0644\u064B\u0627 \u0645\u0633\u062A\u0631 \u0645\u0635\u0637\u0641\u0649\u060C \u0639\u0627\u064A\u0632 \u0623\u062D\u062C\u0632 \u0641\u064A \u{1F393} ${grade}\u060C \u0645\u062C\u0645\u0648\u0639\u0629 \u{1F5D3}\uFE0F ${days} ${time}.
+    const msg = `\u{1F44B} \u0623\u0647\u0644\u064B\u0627 \u0645\u0633\u062A\u0631 \u0645\u0635\u0637\u0641\u0649\u060C \u0639\u0627\u064A\u0632 \u0623\u062D\u062C\u0632 \u0641\u064A \u{1F393} ${grade}\u060C \u0645\u062C\u0645\u0648\u0639\u0629 \u{1F5D3}\uFE0F ${meet}.
 \u{1F465} \u0639\u062F\u062F \u0627\u0644\u0637\u0644\u0627\u0628: ${count}
 \u{1F4DD} \u0627\u0644\u0623\u0633\u0645\u0627\u0621:
 ${lines}`;
@@ -12753,7 +12751,7 @@ ${lines}`;
     if (sent) return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mk-form mk-welcome", role: "status", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-welcome-icon", children: "\u2713" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h4", { className: "mk-welcome-title", children: "\u0623\u0647\u0644\u064B\u0627 \u0628\u064A\u0643 \u0641\u064A \u0645\u062C\u0645\u0648\u0639\u0627\u062A \u0645\u0633\u062A\u0631 \u0645\u0635\u0637\u0641\u0649" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "mk-welcome-text", children: `\u0627\u062A\u0641\u062A\u062D\u062A \u0644\u0643 \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062D\u062C\u0632 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 (${grade} \xB7 ${days} ${time}). \u062F\u0648\u0633 \u0625\u0631\u0633\u0627\u0644 \u0647\u0646\u0627\u0643 \u0639\u0634\u0627\u0646 \u062A\u0648\u0635\u0644\u060C \u0648\u0645\u0633\u062A\u0631 \u0645\u0635\u0637\u0641\u0649 \u0647\u064A\u0631\u062F \u0639\u0644\u064A\u0643.` }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "mk-welcome-text", children: `\u0627\u062A\u0641\u062A\u062D\u062A \u0644\u0643 \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062D\u062C\u0632 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 (${grade} \xB7 ${meet}). \u062F\u0648\u0633 \u0625\u0631\u0633\u0627\u0644 \u0647\u0646\u0627\u0643 \u0639\u0634\u0627\u0646 \u062A\u0648\u0635\u0644\u060C \u0648\u0645\u0633\u062A\u0631 \u0645\u0635\u0637\u0641\u0649 \u0647\u064A\u0631\u062F \u0639\u0644\u064A\u0643.` }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "mk-note", children: [
         "\u0644\u0648 \u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0627 \u0627\u062A\u0641\u062A\u062D\u0634 \u062F\u0648\u0633 ",
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { href, target: "_blank", rel: "noopener noreferrer", children: "\u0647\u0646\u0627" }),
@@ -12767,7 +12765,7 @@ ${lines}`;
     ] });
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mk-form", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mk-form-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("strong", { children: `\u062D\u062C\u0632: ${grade} \xB7 ${days} ${time}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("strong", { children: `\u062D\u062C\u0632: ${grade} \xB7 ${meet}` }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "mk-x", onClick: onClose, "aria-label": "\u0625\u063A\u0644\u0627\u0642", children: "\xD7" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-label", children: "\u0643\u0627\u0645 \u0637\u0627\u0644\u0628 \u0647\u064A\u062D\u062C\u0632\u0648\u0627\u061F" }),
@@ -12848,11 +12846,21 @@ ${lines}`;
                 /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mk-time", children: [
                   "\u{1F552} ",
                   x2.time
-                ] })
+                ] }),
+                x2.days2 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_react30.default.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mk-days", children: [
+                    "\u{1F5D3}\uFE0F ",
+                    x2.days2
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mk-time", children: [
+                    "\u{1F552} ",
+                    x2.time2
+                  ] })
+                ] }) : null
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mk-book", children: "\u{1F4AC} \u0627\u062D\u062C\u0632 \u2190" })
             ] }),
-            sel === key && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BookingForm, { grade: g.name, days: x2.days, time: x2.time, onClose: () => setSel(null) })
+            sel === key && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BookingForm, { grade: g.name, meet: x2.msg || `${x2.days} ${x2.time}`, onClose: () => setSel(null) })
           ] }, key);
         })
       ] }, g.id)) }),
