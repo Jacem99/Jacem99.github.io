@@ -12568,7 +12568,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "aria-hidden": "true", className: "file-list-pillow" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-stack", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "file-list-summary", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "file-list-text", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-title file-list-held", children: r.t }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-sub file-list-fades", children: r.s })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "file-list-sub file-list-fades", children: r.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { dir: "ltr", style: { unicodeBidi: "isolate", display: "inline-block" }, children: r.s }) : r.s })
       ] }) }) })
     ] });
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("ul", { className: "file-list", children: INFO[kind].map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("li", { className: "file-list-row", children: r.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { href: r.h, target: "_blank", rel: "noopener noreferrer", style: { display: "block", color: "inherit", textDecoration: "none" }, children: card(r) }) : card(r) }, i)) });
